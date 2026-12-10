@@ -1,0 +1,23 @@
+{
+  "topic_rules": [
+    ["Physics", ["physics", "electromagnetism", "mechanics", "quantum", "物理", "电磁"]],
+    ["Mathematics", ["calculus", "linear algebra", "limit", "integral", "数学", "微积分", "矩阵"]],
+    ["Chemistry", ["chemistry", "thermodynamics", "orbital", "equilibrium", "化学", "分子轨道"]],
+    ["Machine Learning", ["deep learning", "neural", "svm", "gradient", "transformer", "深度学习", "机器学习"]],
+    ["Obsidian & PKM", ["obsidian", "second brain", "wiki", "daily notes", "markdown", "第二大脑", "知识库"]],
+    ["AI Engineering", ["mcp", "codex", "chatgpt", "claude", "python", "sqlite", "fts5", "oauth"]]
+  ],
+  "project_aliases": [
+    ["obsidian-ai-brain", "Obsidian-AI-Brain"],
+    ["study-materials-mcp", "Study-Materials-MCP"],
+    ["Second Brain", "Obsidian-Vault"]
+  ],
+  "course_notes": [
+    ["高等数学.md", ["高等数学", "高数", "微积分", "数列", "Calculus"]],
+    ["普通物理.md", ["普通物理", "大学物理", "普物", "电磁", "Physics"]],
+    ["物理实验.md", ["基础物理实验", "物理实验", "Physics Lab"]],
+    ["普通化学.md", ["普通化学", "普化", "化学", "Chemistry"]],
+    ["深度学习.md", ["深度学习", "机器学习", "Deep Learning"]],
+    ["英语写作.md", ["论说文", "英语写作", "Academic Writing"]]
+  ]
+}

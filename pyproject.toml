@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obsidian-ai-brain"
+version = "0.1.0"
+description = "Local-first Obsidian Second Brain automation toolkit: safe daily chat-summary writer, lecture-transcript ingester, Codex/ChatGPT SQLite FTS5 archiver with PII redaction, and Inbox-to-Markdown converter with macOS Vision OCR."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+inbox = [
+    "beautifulsoup4>=4.13,<5",
+    "markdownify>=1.2,<2",
+    "openpyxl>=3.1,<4",
+    "pdfplumber>=0.11,<1",
+    "Pillow>=11,<13",
+    "python-docx>=1.2,<2",
+    "python-pptx>=1.0,<2",
+]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+obsidian-chat-brain = "obsidian_ai_brain.chat_brain:main"
+obsidian-daily-summary = "obsidian_ai_brain.daily_summary:main"
+obsidian-recording-ingest = "obsidian_ai_brain.recording_ingest:main"
+obsidian-inbox-convert = "obsidian_ai_brain.inbox_markdown.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

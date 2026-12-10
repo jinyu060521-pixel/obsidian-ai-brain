@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.path == "Daily Route.md"
+formulas:
+  today: link("Daily notes/" + today().format("YYYY-MM-DD"), today().format("YYYY-MM-DD"))
+  yesterday: link("Daily notes/" + (today() - "1d").format("YYYY-MM-DD"), (today() - "1d").format("YYYY-MM-DD"))
+  weekAgo: link("Daily notes/" + (today() - "7d").format("YYYY-MM-DD"), (today() - "7d").format("YYYY-MM-DD"))
+properties:
+  formula.today:
+    displayName: 当天 · 首次回忆
+  formula.yesterday:
+    displayName: 前一天 · 再次巩固
+  formula.weekAgo:
+    displayName: 前一周 · 检验记忆
+views:
+  - type: table
+    name: 每日复盘
+    order:
+      - formula.today
+      - formula.yesterday
+      - formula.weekAgo
