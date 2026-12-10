@@ -16,15 +16,17 @@ Rather than letting AI agents freely rewrite your personal Markdown vault or scr
 
 ## Installation
 
-Core writers (`redact`, `daily_summary`, `recording_ingest`, `chat_brain`) use **only the Python standard library** (Python `>=3.11`).
+Core writers (`redact`, `daily_summary`, `recording_ingest`, `chat_brain`) use **only the Python standard library** (Python `>=3.11`), while `obsidian-inbox-convert` and the full test suite use the `inbox` and `dev` extras:
 
 ```bash
 uv venv
 uv pip install -e .
 
-# Optional: install document conversion dependencies for obsidian-inbox-convert
+# Required for obsidian-inbox-convert (PDF/DOCX/PPTX/XLSX/HTML) and the full test suite:
 uv pip install -e ".[inbox,dev]"
 ```
+
+All commands below invoke `.venv/bin/python` directly (or the installed CLI entrypoints such as `.venv/bin/obsidian-inbox-convert`), so activating the virtual environment is optional.
 
 ## Quick Start
 
@@ -33,7 +35,7 @@ uv pip install -e ".[inbox,dev]"
 Use the included sample batch ([examples/batch.json](examples/batch.json)) to append a verified summary cleanly into `example-vault` (copy `example-vault/` first if you want to keep the template pristine):
 
 ```bash
-PYTHONPATH=src python3 -m obsidian_ai_brain.daily_summary examples/batch.json \
+.venv/bin/python -m obsidian_ai_brain.daily_summary examples/batch.json \
   --vault ./example-vault \
   --tz Asia/Shanghai
 ```
@@ -46,7 +48,7 @@ PYTHONPATH=src python3 -m obsidian_ai_brain.daily_summary examples/batch.json \
 Archive the included sample transcript ([examples/transcript.md](examples/transcript.md)) and reviewed summary ([examples/summary.md](examples/summary.md)) into a course note:
 
 ```bash
-PYTHONPATH=src python3 -m obsidian_ai_brain.recording_ingest \
+.venv/bin/python -m obsidian_ai_brain.recording_ingest \
   --vault ./example-vault \
   --courses-config ./topics.example.json \
   ingest \
@@ -59,26 +61,34 @@ PYTHONPATH=src python3 -m obsidian_ai_brain.recording_ingest \
 
 ```bash
 # Import Codex sessions (std-lib only; redacted via redact.py before disk write)
-PYTHONPATH=src python3 -m obsidian_ai_brain.chat_brain \
+.venv/bin/python -m obsidian_ai_brain.chat_brain \
   --root ./brain-data --topics-config ./topics.example.json \
   import-codex --codex-home ~/.codex
 
 # Import official ChatGPT export ZIP / conversations.json
-PYTHONPATH=src python3 -m obsidian_ai_brain.chat_brain \
+.venv/bin/python -m obsidian_ai_brain.chat_brain \
   --root ./brain-data import-chatgpt --input ./chatgpt-export
 
 # Search Chinese or English terms via SQLite FTS5
-PYTHONPATH=src python3 -m obsidian_ai_brain.chat_brain \
+.venv/bin/python -m obsidian_ai_brain.chat_brain \
   --root ./brain-data search "Faraday"
 ```
 
 ### 4. Universal Inbox to Markdown Converter (with macOS Vision OCR)
 
+Make sure the `inbox` dependencies (`pdfplumber`, `python-docx`, `python-pptx`, `openpyxl`, `beautifulsoup4`, `markdownify`, `Pillow`) are installed into `.venv` first:
+
+```bash
+uv pip install -e ".[inbox]"
+```
+
 Drop PDF, DOCX, PPTX, XLSX, HTML, EPUB, or image files into `example-vault/Raw sources/Inbox/` and convert:
 
 ```bash
-PYTHONPATH=src python3 -m obsidian_ai_brain.inbox_markdown \
+.venv/bin/python -m obsidian_ai_brain.inbox_markdown \
   --root ./example-vault
+# Or use the installed console entrypoint:
+.venv/bin/obsidian-inbox-convert --root ./example-vault
 ```
 
 - Pass `--status` to inspect pending vs changed files, `--dry-run` to preview, or `--no-ocr` to skip Apple Vision OCR.
@@ -87,13 +97,13 @@ PYTHONPATH=src python3 -m obsidian_ai_brain.inbox_markdown \
 
 ```bash
 # Pure stdlib suites (redact, chat_brain, daily_summary, recording_ingest)
-PYTHONPATH=src python3 -m unittest \
+.venv/bin/python -m unittest \
   tests/test_redact_and_brain.py \
   tests/test_daily_summary.py \
   tests/test_recording_ingest.py -v
 
-# Full Inbox -> Markdown + Vision OCR suite (requires .[inbox] extras)
-PYTHONPATH=src python3 -m unittest tests/test_inbox_markdown.py -v
+# Full Inbox -> Markdown + Vision OCR suite (requires uv pip install -e ".[inbox,dev]")
+.venv/bin/python -m unittest tests/test_inbox_markdown.py -v
 ```
 
 ## License
