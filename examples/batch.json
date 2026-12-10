@@ -1,0 +1,12 @@
+{
+  "scan_end": "2026-10-15T23:00:00+08:00",
+  "entries": [
+    {
+      "date": "2026-10-15",
+      "keys": ["codex:demo-session-01"],
+      "timestamps": ["2026-10-15T14:30:00Z"],
+      "body": "### Electromagnetism Study Notes\n\n- Reviewed Faraday's law and Lenz's opposing-flux convention.\n- Next check: verify sign conventions on synthetic scanned problems."
+    }
+  ],
+  "pending": []
+}

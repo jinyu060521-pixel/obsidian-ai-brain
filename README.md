@@ -30,10 +30,10 @@ uv pip install -e ".[inbox,dev]"
 
 ### 1. Daily Chat Summary Writer
 
-Create a verified JSON batch (using timezone-aware timestamps) and append cleanly into `example-vault`:
+Use the included sample batch ([examples/batch.json](examples/batch.json)) to append a verified summary cleanly into `example-vault` (copy `example-vault/` first if you want to keep the template pristine):
 
 ```bash
-PYTHONPATH=src python3 -m obsidian_ai_brain.daily_summary batch.json \
+PYTHONPATH=src python3 -m obsidian_ai_brain.daily_summary examples/batch.json \
   --vault ./example-vault \
   --tz Asia/Shanghai
 ```
@@ -43,15 +43,15 @@ PYTHONPATH=src python3 -m obsidian_ai_brain.daily_summary batch.json \
 
 ### 2. Lecture Recording Transcript Ingester
 
-Archive an exported transcript `.md`/`.txt` and append a reviewed course note:
+Archive the included sample transcript ([examples/transcript.md](examples/transcript.md)) and reviewed summary ([examples/summary.md](examples/summary.md)) into a course note:
 
 ```bash
 PYTHONPATH=src python3 -m obsidian_ai_brain.recording_ingest \
   --vault ./example-vault \
   --courses-config ./topics.example.json \
   ingest \
-  --source transcript.md \
-  --summary-file summary.md \
+  --source examples/transcript.md \
+  --summary-file examples/summary.md \
   --summary-origin "AI summary from transcript"
 ```
 

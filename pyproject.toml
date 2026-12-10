@@ -31,5 +31,11 @@ obsidian-daily-summary = "obsidian_ai_brain.daily_summary:main"
 obsidian-recording-ingest = "obsidian_ai_brain.recording_ingest:main"
 obsidian-inbox-convert = "obsidian_ai_brain.inbox_markdown.cli:main"
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+obsidian_ai_brain = ["inbox_markdown/ocr_native/*.swift"]
